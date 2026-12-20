@@ -1,0 +1,71 @@
+[project]
+name = "drake-mcp"
+version = "0.1.0"
+description = "Dell Enterprise MCP Workflow Proxy"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=3.4.2",
+    "httpx>=0.28.1",
+    "instructor>=1.15.3",
+    "ollama>=0.6.2",
+    "openapi-core>=0.23.1",
+    "pydantic>=2.13.4",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.30.0",
+    "networkx>=3.0",
+    "sentence-transformers>=3.0.0",
+    "scikit-learn>=1.5.0",
+    "leidenalg>=0.10.2",
+    "igraph>=0.11.0",
+    "tenacity>=9.1.4",
+    "sqlalchemy>=2.0.51",
+    "aiosqlite>=0.22.1",
+    "PyYAML>=6.0.1",
+    "mcp>=0.1.0",
+    "python-dotenv>=1.1.0",
+    "PyJWT>=2.10.0",
+    "click>=8.2.1",
+    "rich>=14.0.0",
+    "numpy>=2.0.0",
+    "typer>=0.16.0",
+    "openai>=1.84.0",
+]
+
+[project.scripts]
+drake = "drake.cli.main:main"
+
+[dependency-groups]
+dev = [
+    "black>=26.5.1",
+    "flake8>=7.3.0",
+    "mypy>=2.1.0",
+    "pytest>=9.1.0",
+    "pytest-asyncio>=0.23.5",
+    "pytest-xdist>=3.8.0",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+include = '\.pyi?$'
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["generated"]
+asyncio_mode = "auto"
+addopts = "--ignore=tests/generated"
+
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["drake*"]
+
